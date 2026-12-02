@@ -27,7 +27,13 @@ interface ObdTransport {
 
 /** Android Classic Bluetooth Serial Port Profile. BLE-only adapters need a separate GATT transport. */
 class VgateSppTransport(private val adapter: BluetoothAdapter, private val device: BluetoothDevice) : ObdTransport {
-    override val label: String = device.name ?: device.address
+    override val label: String = try {
+        device.name ?: device.address
+    } catch (_: SecurityException) {
+        // BLUETOOTH_CONNECT can be denied or revoked before transport creation.
+        // Do not query additional protected device properties in this fallback.
+        "Bluetooth adapter"
+    }
     private var socket: BluetoothSocket? = null
     private val mutex = Mutex()
     @SuppressLint("MissingPermission")
