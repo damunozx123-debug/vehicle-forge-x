@@ -7,11 +7,21 @@
 [![Android CI](https://github.com/damunozx123-debug/vehicle-forge-x/actions/workflows/verify.yml/badge.svg)](https://github.com/damunozx123-debug/vehicle-forge-x/actions/workflows/verify.yml)
 [![MIT License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
+## Repository status — 25 December 2026
+
+Default-branch source reviewed at [`f5ae5d4cf7d9`](https://github.com/damunozx123-debug/vehicle-forge-x/commit/f5ae5d4cf7d9dd9ecd7344b3d928ac97a386387d). Recorded push CI: [Vehicle Forge X Android and protocol checks](https://github.com/damunozx123-debug/vehicle-forge-x/actions/runs/47050152240) — success. Current source version 0.3.1 (versionCode 6); the newest listed published release remains v0.3.0-beta.3.
+
+### Changes after the public beta
+
+- [Compose build plugin correction](../../pull/19) and [Bluetooth transport label permission fix](../../pull/18) are merged into main. The former pins the published Compose compiler plugin; the latter handles revoked permission when resolving adapter labels.
+- [Signed verification and release gate](docs/SIGNED_RELEASE_GATE.md) and candidate download/verification tooling are in source. The current beta does not include all post-release fixes.
+- Lifecycle/ADB QA [#17](../../pull/17) and local-AI pre-vehicle hardening [#16](../../pull/16) remain draft changes. They are not included in the current public beta.
+
 ## 📲 Install on Android: direct APK
 
 **[⬇ Download Vehicle Forge X Android beta APK](https://github.com/damunozx123-debug/vehicle-forge-x/releases/download/v0.3.0-beta.3/vehicle-forge-x-beta.apk)**
 
-This is the current **tested CI beta** (v0.3.0-beta.3). Later development commits may not yet be in that APK. [Browse all releases](https://github.com/damunozx123-debug/vehicle-forge-x/releases) for the newest downloadable version.
+This is the latest listed **CI beta** (v0.3.0-beta.3), built from `5689f0cba9a8`. Later fixes in main are not included in that APK. [Browse all releases](https://github.com/damunozx123-debug/vehicle-forge-x/releases) for the newest downloadable version.
 
 1. Tap the direct APK link above on your Android phone and download the file.
 2. Open the downloaded `vehicle-forge-x-beta.apk` from Downloads. If Android blocks it, grant **Install unknown apps** permission **to the app you opened the download with**, then retry. Menu wording varies by Android vendor.
